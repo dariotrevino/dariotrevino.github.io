@@ -45,11 +45,14 @@ now:
     - label: Studying
       text: "The CCSP. Exam before the year ends."
     - label: Building
-      text: "This site, my YouTube channel, [worthowning.net](https://worthowning.net) and [followeranalyzer.io](https://followeranalyzer.io)."
+      text: "This site, my YouTube channel, [leastprivileged.com](https://leastprivileged.com), [worthowning.net](https://worthowning.net) and [followeranalyzer.io](https://followeranalyzer.io)."
     # - label: Reading
     #   text: "Book title here"
 
 projects:
+  - name: Least Privileged
+    url: https://leastprivileged.com
+    blurb: "Cybersecurity goods for people who revoke permissions for fun, starting with a desk mat that segments your workspace."
   - name: Worth Owning
     url: https://worthowning.net
     blurb: "A curated collection of high-quality, buy-it-forever products I personally like."
