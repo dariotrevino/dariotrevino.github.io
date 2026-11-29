@@ -52,7 +52,7 @@ now:
 projects:
   - name: Least Privileged
     url: https://leastprivileged.com
-    blurb: "My newest site, named after the security principle of giving every user and system only the access it needs."
+    blurb: "Cybersecurity goods for people who revoke permissions for fun, starting with a desk mat that segments your workspace."
   - name: Worth Owning
     url: https://worthowning.net
     blurb: "A curated collection of high-quality, buy-it-forever products I personally like."
