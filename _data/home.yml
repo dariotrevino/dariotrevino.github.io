@@ -50,6 +50,9 @@ now:
     #   text: "Book title here"
 
 projects:
+  - name: Least Privileged
+    url: https://leastprivileged.com
+    blurb: "My newest site, named after the security principle of giving every user and system only the access it needs."
   - name: Worth Owning
     url: https://worthowning.net
     blurb: "A curated collection of high-quality, buy-it-forever products I personally like."
