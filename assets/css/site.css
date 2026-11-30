@@ -2,15 +2,23 @@
    One stylesheet for the whole site. Change the colors and fonts here. */
 
 :root {
-  --bg: #141416;        /* page background */
-  --surface: #1c1d20;   /* tiles and code blocks */
-  --line: #2c2e33;      /* thin borders */
-  --ink: #edebe6;       /* main text */
-  --soft: #d6d4cf;      /* body copy */
-  --muted: #a0a3a9;     /* dates, labels */
-  --red: #b3261e;       /* red fills (Now tile, spines) */
-  --red-text: #f0564a;  /* red text on the dark background */
-  --spine-grey: #3a3c42;
+  /* Colors come from two OKLCH ramps (see style.md). Every neutral shares
+     one warm hue (80) so text, lines and surfaces read as one family. Hex
+     values are the sRGB equivalents, kept as hex for older browsers. */
+
+  /* Neutral ramp: oklch(L 0.005-0.008 80) */
+  --bg: #151412;        /* 950  oklch(0.192 0.005 80)  page background */
+  --surface: #1e1c19;   /* 900  oklch(0.228 0.006 80)  code blocks, menu */
+  --line: #302d2a;      /* 800  oklch(0.300 0.007 80)  thin borders */
+  --spine-grey: #3f3c38;/* 700  oklch(0.357 0.008 80) */
+  --muted: #a6a39e;     /* 400  oklch(0.715 0.008 80)  dates, labels (7.3:1) */
+  --soft: #d7d4cf;      /* 200  oklch(0.870 0.007 80)  body copy */
+  --ink: #eeebe6;       /* 100  oklch(0.940 0.007 80)  main text */
+
+  /* Coral ramp: the only accent. Use it small: a dot, a rule, a label. */
+  --red-tint: #f7ccc5;  /* 200  oklch(0.88 0.05 28) */
+  --red-text: #ef574b;  /* 500  oklch(0.658 0.19 28)  red text on dark (5.4:1) */
+  --red: #b22520;       /* 700  oklch(0.50 0.178 28)  red fills (one book spine) */
 
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -221,22 +229,23 @@ img { max-width: 100%; height: auto; }
 
 /* ---------- Home: tiles ---------- */
 
+/* Sections sit straight on the page, divided by thin rules like the header,
+   not boxed into cards. */
 .tiles {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 56px 64px;
+  padding-bottom: 24px;
 }
 
 .tile {
   flex: 1 1 280px;
   min-width: 0;
-  padding: 28px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
 }
-.tile-wide { flex: 2 1 480px; padding: 28px 32px 32px; }
-.tile-full { flex: 1 1 100%; padding: 28px 32px; }
+.tile-wide { flex: 2 1 480px; }
+.tile-full { flex: 1 1 100%; }
 
 .tile h2 {
   margin: 0;
@@ -264,7 +273,7 @@ img { max-width: 100%; height: auto; }
 }
 
 /* Latest post */
-.lead { display: flex; flex-direction: column; gap: 14px; padding: 32px; }
+.lead { display: flex; flex-direction: column; gap: 14px; border-top-color: var(--ink); }
 .lead h2 {
   font-size: clamp(2.25rem, 4.6vw, 3.5rem);
   line-height: 1.03;
@@ -283,19 +292,16 @@ img { max-width: 100%; height: auto; }
 .lead .more { align-self: flex-start; font-size: 15px; }
 
 /* Now */
-.tile-red {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-}
-.tile-red .stamp { margin: 0; font-weight: 400; color: #ffd9d4; }
-.now-list { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+/* Marked by a short coral rule instead of a solid red block. */
+.tile-now { border-top: 2px solid var(--red-text); }
+.tile-now .stamp { margin: 0; font-weight: 400; color: var(--muted); }
+.now-list { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .now-list dt {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffd9d4;
+  color: var(--red-text);
 }
 .now-list dd { margin: 0; font-weight: 500; }
 
@@ -370,7 +376,7 @@ img { max-width: 100%; height: auto; }
   width: 50px;
   min-height: 240px;
   background: var(--red);
-  color: #fff;
+  color: var(--ink);
 }
 .shelf li:nth-child(4n) .spine {
   width: 44px;
@@ -516,8 +522,8 @@ img { max-width: 100%; height: auto; }
   line-height: 1.55;
 }
 .prose pre code { padding: 0; background: none; font-size: inherit; }
-.highlight .c, .highlight .c1, .highlight .cm { color: #8a8d94; font-style: italic; }
-.highlight .k, .highlight .kn, .highlight .kd, .highlight .kc, .highlight .ow { color: #f0564a; }
+.highlight .c, .highlight .c1, .highlight .cm { color: var(--muted); font-style: italic; }
+.highlight .k, .highlight .kn, .highlight .kd, .highlight .kc, .highlight .ow { color: var(--red-text); }
 .highlight .s, .highlight .s1, .highlight .s2, .highlight .sb { color: #e6c07b; }
 .highlight .nf, .highlight .nc, .highlight .nb { color: #9cc4ff; }
 .highlight .mi, .highlight .mf { color: #d19a66; }
@@ -591,7 +597,7 @@ img { max-width: 100%; height: auto; }
     width: min(300px, 82vw);
     padding: 40px 28px 28px;
     overflow-y: auto;
-    background: #1a1b1e;
+    background: var(--surface);
     border-right: 1px solid var(--line);
     transform: translateX(-100%);
     visibility: hidden;
@@ -689,7 +695,8 @@ img { max-width: 100%; height: auto; }
   .hero { padding: 36px 0 44px; }
   .hero-text p { font-size: 20px; }
   .polaroid { margin: 0 auto; }
-  .tile, .tile-wide, .tile-full, .lead { padding: 22px; }
+  .tiles { gap: 44px; }
+  .tile, .tile-wide, .tile-full, .lead { padding: 18px 0 0; }
   .post { padding-top: 36px; }
   .prose { font-size: 17px; }
 }
