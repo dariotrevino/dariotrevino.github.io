@@ -129,6 +129,7 @@ exclude:
   - docs
   - tools
   - README.md
+  - STYLE.md
   - THIRD-PARTY-NOTICES.md
   - purgecss.js
   - "*.config.js"
