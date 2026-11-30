@@ -301,7 +301,7 @@ img { max-width: 100%; height: auto; }
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--red-text);
+  color: var(--muted);
 }
 .now-list dd { margin: 0; font-weight: 500; }
 
