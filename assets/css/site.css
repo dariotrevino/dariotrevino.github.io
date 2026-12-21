@@ -45,7 +45,8 @@ body {
 
 a { color: var(--ink); }
 a:hover { color: var(--red-text); }
-a:focus-visible { outline: 2px solid var(--red-text); outline-offset: 3px; }
+a:focus-visible,
+button:focus-visible { outline: 2px solid var(--red-text); outline-offset: 3px; }
 
 img { max-width: 100%; height: auto; }
 
@@ -399,6 +400,8 @@ img { max-width: 100%; height: auto; }
 /* The shelf at the top of the Books page. Hidden on phones, where it wraps
    into two tall rows and repeats the list right below it. */
 .page-shelf { margin: 8px 0 0; }
+/* Many short lists on this page, so its topic headings stay small. */
+.prose .page-shelf ~ h2 { font-size: 22px; }
 @media (max-width: 640px) { .page-shelf { display: none; } }
 
 /* ---------- Writing by topic ---------- */
@@ -560,9 +563,8 @@ img { max-width: 100%; height: auto; }
 /* ---------- Small screens ---------- */
 
 @media (max-width: 760px) {
-  /* The top links and the social links move into the slide-out menu. */
+  /* The top links move into the slide-out menu. */
   .site-nav { display: none; }
-  .hero .link-row { display: none; }
   .site-header { justify-content: flex-start; gap: 0 8px; }
 
   .menu-button {
@@ -603,7 +605,28 @@ img { max-width: 100%; height: auto; }
     visibility: hidden;
     transition: transform 0.22s ease, visibility 0.22s;
   }
-  .menu-open .drawer { transform: none; visibility: visible; }
+  .menu-open .drawer {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.22s ease; /* visible at once, so it can take focus */
+  }
+  .drawer-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--soft);
+    cursor: pointer;
+  }
+  .drawer-close:hover { color: var(--red-text); }
+  .drawer-close svg { width: 18px; height: 18px; }
 
   .drawer-backdrop {
     display: block;
@@ -615,7 +638,7 @@ img { max-width: 100%; height: auto; }
     visibility: hidden;
     transition: opacity 0.22s ease, visibility 0.22s;
   }
-  .menu-open .drawer-backdrop { opacity: 1; visibility: visible; }
+  .menu-open .drawer-backdrop { opacity: 1; visibility: visible; transition: opacity 0.22s ease; }
   .menu-open { overflow: hidden; }
 
   .drawer-avatar {
@@ -687,7 +710,7 @@ img { max-width: 100%; height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawer, .drawer-backdrop, .shelf .spine, .link-row a { transition: none; }
+  .drawer, .menu-open .drawer, .drawer-backdrop, .menu-open .drawer-backdrop, .shelf .spine, .link-row a { transition: none; }
 }
 
 @media (max-width: 640px) {

@@ -13,7 +13,10 @@
 
 {% comment %} Slide-out menu. Only shown on phones (see .drawer in site.css). {% endcomment %}
 <div class="drawer-backdrop"></div>
-<aside id="drawer" class="drawer" aria-label="Menu">
+<div id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="drawer-close" type="button" aria-label="Close menu">
+    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
   <div class="drawer-top">
     {% if home.avatar %}
       <img class="drawer-avatar" src="{{ home.avatar.src | relative_url }}" alt="{{ home.avatar.alt }}" width="96" height="96" loading="lazy" decoding="async">
@@ -30,30 +33,47 @@
       <li><a href="{{ link.url }}" aria-label="{{ link.name }}" title="{{ link.name }}"{% unless link.icon == 'email' %} rel="me"{% endunless %}>{% include social-icon.html name=link.icon %}</a></li>
     {% endfor %}
   </ul>
-</aside>
+</div>
 
 <script>
   (function () {
     var button = document.querySelector('.menu-button');
     var backdrop = document.querySelector('.drawer-backdrop');
     var drawer = document.getElementById('drawer');
+    var close = document.querySelector('.drawer-close');
+    var wide = window.matchMedia('(min-width: 761px)');
     if (!button || !drawer) return;
 
     function setOpen(open) {
       document.body.classList.toggle('menu-open', open);
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
-      button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      // Keep the keyboard and screen readers inside the open menu.
+      document.querySelectorAll('.skip-link, .site-header, main, .site-footer').forEach(function (el) {
+        el.inert = open;
+      });
+    }
+
+    function dismiss() {
+      if (!document.body.classList.contains('menu-open')) return;
+      setOpen(false);
+      button.focus({ preventScroll: true });
     }
 
     button.addEventListener('click', function () {
-      setOpen(!document.body.classList.contains('menu-open'));
+      setOpen(true);
+      close.focus();
     });
-    backdrop.addEventListener('click', function () { setOpen(false); });
+    close.addEventListener('click', dismiss);
+    backdrop.addEventListener('click', dismiss);
     drawer.addEventListener('click', function (event) {
       if (event.target.closest('a')) setOpen(false);
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') dismiss();
+    });
+    // The menu only exists on narrow screens, so close it if the window widens.
+    wide.addEventListener('change', function (event) {
+      if (event.matches) setOpen(false);
     });
   })();
 </script>

@@ -31,6 +31,12 @@ description: >- # used by seo meta and the atom feed
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
 url: "https://dariotrevino.com"
 
+# Named as the author of every post for search engines and the RSS feed.
+author:
+  name: Dario Trevino
+  twitter: dario_trevino
+  url: "https://dariotrevino.com/about/"
+
 github:
   username: dariotrevino # change to your GitHub username
 
