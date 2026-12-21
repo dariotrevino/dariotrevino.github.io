@@ -51,6 +51,8 @@ The CISSP is not just about technical knowledge. It really emphasizes **thinking
 
 ## What's Next?
 
+**Update (December 2026):** My plan changed a bit since I wrote this. I'm studying for the CCSP right now. The list below is what I had in mind in 2025.
+
 Earning the CISSP is a milestone, but not the end of the journey. I plan to:
 
 - Pursue other certifications (OSCP, CISM)

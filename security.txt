@@ -1,0 +1,8 @@
+---
+permalink: /.well-known/security.txt
+sitemap: false
+---
+{% comment %} Expires is set about a year after each deploy (RFC 9116 asks for under a year). {% endcomment %}{% assign expires = 'now' | date: '%s' | plus: 31104000 %}Contact: mailto:{{ site.social.email }}
+Expires: {{ expires | date: '%Y-%m-%dT00:00:00Z' }}
+Preferred-Languages: en, es
+Canonical: {{ '/.well-known/security.txt' | absolute_url }}

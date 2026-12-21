@@ -8,10 +8,10 @@ redirect_from:
   - /posts/instagram-following-back/
 ---
 
-### Introduction
+## Introduction
 Have you ever noticed a sudden drop in your follower count and wondered who is unfollowing you? Or perhaps you’re curious about identifying who isn’t truly a friend. I certainly was, so I did some digging into ways I could do this using Python. The primary objective is to retrieve your follower and following lists, then compare the two lists to find out who isn’t following you back.
 
-### Update (November 2026): A Safer Way, No Code Needed
+## Update (November 2026): A Safer Way, No Code Needed
 Since writing this post, I built [Follower Analyzer](https://followeranalyzer.io), a free web app that does the same comparison without any code. It fixes the biggest problems with the script below:
 
 - **No password.** The script logs in to Instagram with your username and password, typed in plain text into a file. Logging in through a third-party tool is exactly the kind of thing that can get an account flagged. Follower Analyzer never asks for your password and never touches your account. It reads the data export Instagram itself gives you.
@@ -26,14 +26,14 @@ To get your export: in Instagram, go to Accounts Center, then Your information a
 
 The original Python approach is below if you want to see how it works under the hood.
 
-### Findings
+## Findings
 There are several methods for gathering your Instagram follower data. One approach is to use the Instagram API, which allows you to retrieve follow and following lists. However, Instagram’s API has become more restrictive, and official access requires approval for non-public data. Using bots or scrapers can trigger Instagram’s security measures which can potentially lead to Instagram blocking or restricting access to your account so caution is advised. 
 
 Another option is to use web scrapers like Selenium to scrape the Instagram web interface for data. However, this approach may also trigger Instagram’s security measures.
 
-The safest and most convenient method is to use the [instaloader](https://instaloader.github.io) Python library. Instaloader can fetch your followers and following lists without the need for Selenium or web scraping. Unlike Selenium, which requires logging into the site and simulating user actions, Instaloader utilizes Instagram’s public data, reducing the likelihood of triggering security features. Below are the steps on how to use Instaloader and the script you can run.
+I went with the [instaloader](https://instaloader.github.io) Python library. Instaloader can fetch your followers and following lists without driving a browser, so there is less to set up than with Selenium. It still logs in to your account from a third-party tool, so the same risk applies. Below are the steps on how to use Instaloader and the script you can run.
 
-### Code
+## Code
 
 1. Install instaloader
 
@@ -66,14 +66,15 @@ not_following_back = followees - followers
 
 print("Users not following you back:", not_following_back)
 ```
-### Conclusion
-• Instaloader is safe, more efficient, and likely won’t trigger security measures.
+## Conclusion
+Instaloader works and it's simpler than Selenium, but it isn't risk free.
 
 **Pros:**
-• Instaloader uses Instagram’s public data, which reduces the risk of being flagged.
-• It doesn’t require scraping the website using a browser, so it’s more efficient and clean.
+- It doesn't automate a browser, so it's more efficient and clean.
+- It's only a few lines of Python, so you can see exactly what it does.
 
 **Cons:**
-• You still need to log in to get your followers and followees, but the API usage is less likely to trigger security measures compared to browser automation.
+- You have to log in to get your followers and following, and Instagram can flag or restrict an account that logs in through a third-party tool.
+- The script keeps your password in plain text in a file. Don't share that file or commit it to GitHub.
 
 If you'd rather skip the script and keep your password to yourself, use [Follower Analyzer](https://followeranalyzer.io) instead.

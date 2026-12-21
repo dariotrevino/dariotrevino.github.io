@@ -9,7 +9,7 @@ I'm Dario, a security engineer at [American Express](https://www.americanexpress
 
 I graduated from the [University of Texas at San Antonio](https://www.utsa.edu/) with a double major in Cyber Security and Information Systems. In 2025 I passed the CISSP, and I wrote up [how I studied for it](/posts/how-i-passed-cissp/).
 
-Outside of work I'm usually reading or building something. Here I write about cybersecurity, AI, philosophy, and geopolitics, keep a [bookshelf](/books/) of the books that changed how I think, and share my side projects: [Worth Owning](https://worthowning.net) and [Follower Analyzer](https://followeranalyzer.io). What I'm focused on right now is on the [Now](/#now) list.
+Outside of work I'm usually reading or building something. Here I write about cybersecurity, AI, philosophy, and geopolitics, keep a [bookshelf](/books/) of the books that changed how I think, and share my side projects: [Least Privileged](https://leastprivileged.com), [Worth Owning](https://worthowning.net), and [Follower Analyzer](https://followeranalyzer.io). What I'm focused on right now is on the [Now](/#now) list.
 
 The best way to reach me is [email](mailto:info@dariotrevino.com). I'm also on [LinkedIn](https://www.linkedin.com/in/dariotrevino), [X](https://twitter.com/dario_trevino), [GitHub](https://github.com/dariotrevino), and [YouTube](https://www.youtube.com/@dariotrevino).
 
