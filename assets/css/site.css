@@ -228,25 +228,13 @@ img { max-width: 100%; height: auto; }
   text-align: center;
 }
 
-/* ---------- Home: tiles ---------- */
-
-/* Sections sit straight on the page, divided by thin rules like the header,
-   not boxed into cards. */
-.tiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 56px 64px;
-  padding-bottom: 24px;
-}
+/* ---------- Home sections ---------- */
 
 .tile {
-  flex: 1 1 280px;
   min-width: 0;
   padding: 22px 0 0;
   border-top: 1px solid var(--line);
 }
-.tile-wide { flex: 2 1 480px; }
-.tile-full { flex: 1 1 100%; }
 
 .tile h2 {
   margin: 0;
@@ -274,14 +262,6 @@ img { max-width: 100%; height: auto; }
 }
 
 /* Latest post */
-.lead { display: flex; flex-direction: column; gap: 14px; border-top-color: var(--ink); }
-.lead h2 {
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.03;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-.lead h2 a { text-decoration: none; }
 .lead .deck {
   margin: 0;
   font-family: var(--serif);
@@ -290,7 +270,6 @@ img { max-width: 100%; height: auto; }
   color: var(--soft);
   text-wrap: pretty;
 }
-.lead .more { align-self: flex-start; font-size: 15px; }
 
 /* Now */
 /* Marked by a short coral rule instead of a solid red block. */
@@ -308,9 +287,7 @@ img { max-width: 100%; height: auto; }
 
 /* Projects */
 #projects h2 { margin-bottom: 14px; }
-.project + .project { margin-top: 14px; }
-.project a { font-weight: 600; }
-.project p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.project p { margin: 4px 0 0; font-size: 15px; color: var(--soft); }
 
 /* Post rows (home and /writing/) */
 .post-rows { margin: 0; padding: 0; list-style: none; }
@@ -715,11 +692,134 @@ img { max-width: 100%; height: auto; }
 
 @media (max-width: 640px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
-  .hero { padding: 36px 0 44px; }
   .hero-text p { font-size: 20px; }
   .polaroid { margin: 0 auto; }
-  .tiles { gap: 44px; }
-  .tile, .tile-wide, .tile-full, .lead { padding: 18px 0 0; }
+  .tile { padding: 18px 0 0; }
   .post { padding-top: 36px; }
   .prose { font-size: 17px; }
 }
+
+/* ---------- Homepage layout and interactions ---------- */
+
+.hero-text p { text-wrap: balance; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .polaroid { transition: transform .25s ease; }
+  .polaroid:hover { transform: rotate(0); }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+  gap: 56px 64px;
+}
+#writing { border-color: var(--ink); }
+.lead { display: flex; flex-direction: column; margin: 12px 0 26px; gap: 10px; }
+.lead h3 {
+  margin: 0;
+  font: 500 clamp(2.25rem, 4.6vw, 3.5rem)/1.03 var(--serif);
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.lead h3 a { text-decoration: none; }
+.lead .kicker time { white-space: nowrap; }
+#writing .post-rows li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 15px 0;
+}
+#writing .post-rows li > a { line-height: 1.25; text-wrap: pretty; }
+#projects, #shelf { margin-top: 56px; }
+.project a { font: 500 22px/1.3 var(--serif); text-decoration: none; }
+.project span { font: 16px var(--sans); color: var(--muted); }
+.project + .project { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.book-row .shelf {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-top: 18px;
+  justify-content: safe center;
+  gap: clamp(6px, 1vw, 14px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) var(--bg);
+}
+.book-row .shelf li { flex: none; }
+.book-row .shelf a:focus-visible { outline-offset: -3px; }
+@media (max-width: 1000px) {
+  .columns, .hero { column-gap: 36px; }
+  .hero-text { flex-basis: 320px; }
+  .polaroid { flex-basis: 230px; }
+}
+@media (max-width: 760px) {
+  .columns { grid-template-columns: 1fr; }
+  .hero { row-gap: 18px; padding: 32px 0 38px; }
+  .hero-text { flex-basis: 100%; }
+  .hero-text p { text-wrap: pretty; margin-bottom: 12px; }
+  .polaroid { flex-basis: 210px; margin: 0 auto; }
+}
+
+body:has(.hero) .site-nav a { position: relative; }
+body:has(.hero) .site-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 7px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+body:has(.hero) .site-nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+.link-row a:not(:hover, :focus-visible) { color: var(--muted); }
+.lead h3 a:is(:hover, :focus-visible), #writing .post-rows a:is(:hover, :focus-visible) {
+  color: var(--red-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .15em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.hero) .site-nav a::after { transition: transform .18s ease; }
+  .lead h3 a, #writing .post-rows a { transition: color .15s ease; }
+}
+.shelf-layout {
+  display: grid;
+  grid-template-columns: 1fr minmax(540px, 60%);
+  gap: 56px;
+  align-items: center;
+}
+.book-note h3 { margin: 14px 0 0; font: 500 32px/1.1 var(--serif); }
+.book-note .author { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.book-note .note { margin: 18px 0 0; max-width: 36ch; color: var(--soft); font: 20px/1.4 var(--serif); }
+.book-row { min-width: 0; }
+.scroll-hint { display: none; }
+.back-top { margin-left: auto; }
+@media (max-width: 960px) {
+  .shelf-layout { grid-template-columns: 1fr; gap: 16px; }
+  .book-note .note { max-width: 56ch; }
+  .book-row .shelf { justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .columns { row-gap: 36px; }
+  #projects, #shelf { margin-top: 36px; }
+  .tile-head { margin-bottom: 10px; }
+  #writing .post-rows li { padding: 12px 0; }
+  .site-footer:has(.back-top) { gap: 4px 14px; }
+}
+@media (max-width: 578px) {
+  .scroll-hint { display: block; margin: 0; font-size: 13px; color: var(--muted); text-align: right; }
+}
+
+.lead-arrow {
+  display: inline-block;
+  font: 400 .58em/1 var(--sans);
+  vertical-align: .13em;
+  color: var(--red-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lead-arrow { transition: transform .18s ease; }
+  .lead h3 a:is(:hover, :focus-visible) .lead-arrow { transform: translateX(4px); }
+}
+.book-note h3 a {
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .14em;
+}
+.book-note h3 a:hover { text-decoration-color: currentColor; }
+.book-note .note { font-style: italic; }

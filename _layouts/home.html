@@ -2,6 +2,7 @@
 layout: default
 ---
 {% assign home = site.data.home %}
+{% assign book = home.currently_reading %}
 {% assign latest = site.posts.first %}
 
 <section class="hero">
@@ -24,82 +25,95 @@ layout: default
   {% endif %}
 </section>
 
-<div class="tiles">
+<div class="columns">
+  <section id="writing" class="tile">
+    <div class="tile-head">
+      <h2>Writing</h2>
+      <a class="more" href="{{ '/writing/' | relative_url }}">All writing →</a>
+    </div>
 
-  {% if latest %}
-    {% comment %}
-      The blurb under the headline is the post's first paragraph (skipping a
-      leading "# Heading"). The `description` in front matter is for search
-      results and link previews; it's only used here if the post has no
-      paragraph to pull from.
-    {% endcomment %}
-    {% assign body = latest.content %}
-    {% if body contains '</h1>' %}
-      {% assign parts = body | split: '</h1>' %}
-      {% assign body = parts[1] %}
+    {% if latest %}
+      {% comment %}
+        The blurb under the headline is the post's first paragraph (skipping a
+        leading "# Heading"). The `description` in front matter is for search
+        results and link previews; it's only used here if the post has no
+        paragraph to pull from.
+      {% endcomment %}
+      {% assign body = latest.content %}
+      {% if body contains '</h1>' %}
+        {% assign parts = body | split: '</h1>' %}
+        {% assign body = parts[1] %}
+      {% endif %}
+      {% assign deck = body | split: '</p>' | first | strip_html | normalize_whitespace | truncatewords: 60 %}
+      {% if deck == "" and latest.description %}
+        {% assign deck = latest.description %}
+      {% endif %}
+      <article class="lead">
+        <p class="kicker">
+          {% if latest.categories.size > 0 %}<a href="{{ '/writing/' | relative_url }}#{{ latest.categories | first | slugify }}">{{ latest.categories | first }}</a> / {% endif %}
+          <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%b %-d, %Y" }}</time>
+        </p>
+        <h3><a href="{{ latest.url | relative_url }}">{{ latest.title }}&nbsp;<span class="lead-arrow" aria-hidden="true">→</span></a></h3>
+        <p class="deck">{{ deck }}</p>
+      </article>
     {% endif %}
-    {% assign deck = body | split: '</p>' | first | strip_html | normalize_whitespace | truncatewords: 60 %}
-    {% if deck == "" and latest.description %}
-      {% assign deck = latest.description %}
-    {% endif %}
-    <article class="tile tile-wide lead">
-      <p class="kicker">
-        Latest post{% if latest.categories.size > 0 %} / <a href="{{ '/writing/' | relative_url }}#{{ latest.categories | first | slugify }}">{{ latest.categories | first }}</a>{% endif %} /
-        <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%b %-d, %Y" }}</time>
-      </p>
-      <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-      <p class="deck">{{ deck }}</p>
-      <a class="more" href="{{ latest.url | relative_url }}">Continue reading</a>
-    </article>
-  {% endif %}
 
-  <section id="now" class="tile tile-now">
-    <div class="tile-head">
-      <h2>Now</h2>
-      <p class="stamp">{{ home.now.updated }}</p>
-    </div>
-    <dl class="now-list">
-      {% for item in home.now.items %}
-        <div>
-          <dt>{{ item.label }}</dt>
-          <dd>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>
-        </div>
-      {% endfor %}
-    </dl>
-  </section>
-
-  <section id="shelf" class="tile tile-wide">
-    <div class="tile-head">
-      <h2>Bookshelf</h2>
-      <a class="more" href="{{ '/books/' | relative_url }}">All books</a>
-    </div>
-    {% include shelf.html books=home.shelf %}
-    {% if home.shelf_note %}<p class="shelf-note">{{ home.shelf_note }}</p>{% endif %}
-  </section>
-
-  <section id="projects" class="tile">
-    <h2>Projects</h2>
-    {% for project in home.projects %}
-      <div class="project">
-        <a href="{{ project.url }}">{{ project.name }}</a>
-        <p>{{ project.blurb }}</p>
-      </div>
-    {% endfor %}
-  </section>
-
-  <section id="writing" class="tile tile-full">
-    <div class="tile-head">
-      <h2>More writing</h2>
-      <a class="more" href="{{ '/writing/' | relative_url }}">All writing</a>
-    </div>
     <ul class="post-rows">
       {% for post in site.posts offset: 1 limit: 6 %}
         <li>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          <span class="meta">{% if post.categories.size > 0 %}<a href="{{ '/writing/' | relative_url }}#{{ post.categories | first | slugify }}">{{ post.categories | first }}</a> / {% endif %}{{ post.date | date: "%Y" }}</span>
+          <a href="{{ post.url | relative_url }}">{{ home.short_titles[post.slug] | default: post.title }}</a>
+          <time class="meta" datetime="{{ post.date | date: '%Y' }}">{{ post.date | date: "%Y" }}</time>
         </li>
       {% endfor %}
     </ul>
   </section>
 
+  <aside>
+    <section id="now" class="tile tile-now">
+      <div class="tile-head">
+        <h2>Now</h2>
+        <p class="stamp">{{ home.now.updated }}</p>
+      </div>
+      <dl class="now-list">
+        {% for item in home.now.items %}
+          <div>
+            <dt>{{ item.label }}</dt>
+            <dd>{{ item.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </section>
+
+    <section id="projects" class="tile">
+      <h2>Projects</h2>
+      {% for project in home.projects %}
+        <div class="project">
+          <a href="{{ project.url }}">{{ project.name }} <span aria-hidden="true">↗</span></a>
+          <p>{{ project.blurb }}</p>
+        </div>
+      {% endfor %}
+    </section>
+  </aside>
 </div>
+
+<section id="shelf" class="tile">
+  <div class="tile-head">
+    <h2>Bookshelf</h2>
+    <a class="more" href="{{ '/books/' | relative_url }}">All books →</a>
+  </div>
+  <div class="shelf-layout">
+    <div class="book-note">
+      <p class="kicker">Currently reading</p>
+      <h3>
+        {% if book.url %}<a href="{{ book.url | escape }}">{{ book.title }}</a>{% else %}{{ book.title }}{% endif %}
+      </h3>
+      <p class="author">{{ book.author }}</p>
+      {% if book.note %}<p class="note">{{ book.note }}</p>{% endif %}
+    </div>
+    <div class="book-row">
+      <p class="scroll-hint">Swipe to browse →</p>
+      {% include shelf.html books=home.shelf %}
+    </div>
+  </div>
+  {% if home.shelf_note %}<p class="shelf-note">{{ home.shelf_note }}</p>{% endif %}
+</section>

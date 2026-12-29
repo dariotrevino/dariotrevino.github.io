@@ -5,8 +5,8 @@ greeting: "Hey, I'm Dario"
 
 # Each item is one paragraph. Markdown links work.
 intro:
-  - "I'm a security engineer. I protect data for a living and chase my curiosity the rest of the time. That usually means AI, cybersecurity, philosophy and geopolitics."
-  - "This site is where I [write](#writing), keep my [bookshelf](#shelf), and track what I'm [building](#projects)."
+  - "I’m a security engineer. I protect data for a living and chase my curiosity the rest of the time."
+  - "Here you’ll find what I’m [writing](#writing), what I’m [reading](#shelf), and what I’m [building](#projects)."
 
 # Shown at the top of the slide-out menu on phones.
 avatar:
@@ -40,25 +40,34 @@ photo:
   caption: "Saltillo, Mexico"
 
 now:
-  updated: "Nov 2026"
+  updated: Dec 2026
   items:
     - label: Studying
-      text: "The CCSP. Exam before the year ends."
+      text: Preparing for the CCSP exam.
     - label: Building
-      text: "This site, my YouTube channel, [leastprivileged.com](https://leastprivileged.com), [worthowning.net](https://worthowning.net) and [followeranalyzer.io](https://followeranalyzer.io)."
-    # - label: Reading
-    #   text: "Book title here"
+      text: "[Least Privileged](#projects)"
+    - label: Exploring
+      text: How feedback loops shape everyday decisions.
+
+currently_reading:
+  title: Thinking in Systems
+  author: Donella Meadows
+  url: https://www.chelseagreen.com/product/thinking-in-systems/
+  note: "Why does a fix that works today sometimes make the same problem harder to solve tomorrow?"
+
+short_titles:
+  whos-not-following-you-back-on-instagram: "Who’s Not Following You Back on Instagram?"
 
 projects:
   - name: Least Privileged
     url: https://leastprivileged.com
-    blurb: "Cybersecurity goods for people who revoke permissions for fun, starting with a desk mat that segments your workspace."
+    blurb: "Cybersecurity goods for people who revoke permissions for fun."
   - name: Worth Owning
     url: https://worthowning.net
-    blurb: "A curated collection of high-quality, buy-it-forever products I personally like."
+    blurb: "A curated collection of things built to last."
   - name: Follower Analyzer
     url: https://followeranalyzer.io
-    blurb: "A web app for analyzing your Instagram follower and following data."
+    blurb: "A tool for understanding your Instagram followers."
 
 # Spines shown on the home page, left to right. The full list is _tabs/books.md.
 # "url" is the Amazon Associates link; leave it out for a spine that isn't a link.
