@@ -1,5 +1,6 @@
 ---
 title: Who’s Not Following You Back on Instagram? Here’s How to Find Out Safely
+summary: "What started as a Python script to satisfy my curiosity eventually became Follower Analyzer."
 description: "See who doesn't follow you back on Instagram: the no-code, no-password way with Follower Analyzer, plus the original Python script using Instaloader."
 date: 2024-10-14 05:33:00 -0500
 categories: [Technology, Coding]

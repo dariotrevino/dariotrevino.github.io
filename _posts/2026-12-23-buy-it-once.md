@@ -1,5 +1,6 @@
 ---
 title: Buy It Once
+summary: "When is it actually worth spending more on something? A look at cost per use, durability, and when to ignore the math."
 description: "How to decide what's worth paying more for: cost per use, what makes things last, and when to ignore the math."
 date: 2026-12-23 09:00:00 -0600
 categories: [Personal Finance]

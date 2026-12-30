@@ -1,5 +1,6 @@
 ---
 title: How I Passed the CISSP Exam
+summary: "How I prepared for the CISSP, the resources I used, and what I’d recommend to anyone studying for it."
 description: "How I studied for and passed the CISSP: the resources I used, how I rated each one, and my advice if you're preparing."
 date: 2025-08-07 05:33:00 -0500
 categories: [Cybersecurity, Blog]

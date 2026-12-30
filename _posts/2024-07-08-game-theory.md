@@ -1,5 +1,6 @@
 ---
 title: Game Theory
+summary: "What can the prisoner’s dilemma teach us about cooperation, betrayal, and forgiveness?"
 description: "What the repeated prisoner's dilemma says about cooperation, and why nice, forgiving strategies win in the long run."
 date: 2024-07-08 03:48:00 -0500
 categories: [Philosophy, Political Science]

@@ -3,53 +3,69 @@ layout: default
 title: Writing
 permalink: /writing/
 ---
-{% comment %}
-  Posts grouped by topic. A post's topic is the FIRST category in its
-  front matter, e.g. `categories: [Philosophy]`. New topics appear here
-  automatically.
-{% endcomment %}
-{% assign topics = "" | split: "" %}
-{% for post in site.posts %}
-  {% assign topic = post.categories | first | default: "Other" %}
-  {% unless topics contains topic %}
-    {% assign topics = topics | push: topic %}
-  {% endunless %}
-{% endfor %}
-{% assign topics = topics | sort %}
-
-<article class="post">
-  <header class="post-header" id="all">
-    <h1>Writing</h1>
+{% assign topics = site.posts | group_by_exp: "post", "post.categories | first | default: 'Other'" | sort: "name" %}
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<article class="post archive">
+  <header class="post-header">
+    <div class="archive-title">
+      <h1>Writing</h1>
+      <a class="feed-link" href="{{ '/feed.xml' | relative_url }}" aria-label="Subscribe via RSS">{% include social-icon.html name="rss" %}RSS</a>
+    </div>
+    <p>I write about cybersecurity, technology, philosophy, and whatever else I’m trying to understand.</p>
   </header>
 
-  <ul class="topic-links" aria-label="Topics">
-    <li><a href="#all">All <span class="count">{{ site.posts.size }}</span></a></li>
+  <nav class="filters" aria-label="Filter by topic">
+    <a href="#all" id="all" aria-current="true">All <span>{{ site.posts.size }}</span></a>
     {% for topic in topics %}
-      {% assign count = 0 %}
-      {% for post in site.posts %}
-        {% assign post_topic = post.categories | first | default: "Other" %}
-        {% if post_topic == topic %}{% assign count = count | plus: 1 %}{% endif %}
-      {% endfor %}
-      <li><a href="#{{ topic | slugify }}">{{ topic }} <span class="count">{{ count }}</span></a></li>
+      {% assign slug = topic.name | slugify %}
+      <a href="#{{ slug }}" id="{{ slug }}">{{ topic.name | escape }} <span>{{ topic.size }}</span></a>
     {% endfor %}
-  </ul>
-
-  <div class="topics">
-    {% for topic in topics %}
-      <section class="topic" id="{{ topic | slugify }}">
-        <h2>{{ topic }}</h2>
-        <ul class="post-rows post-rows-full">
-          {% for post in site.posts %}
-            {% assign post_topic = post.categories | first | default: "Other" %}
-            {% if post_topic == topic %}
-              <li>
-                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                <span class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></span>
-              </li>
-            {% endif %}
+  </nav>
+  <div class="results" aria-live="polite">
+    {% for year in years %}
+      <section class="year">
+        <h2>{{ year.name }}</h2>
+        <ul>
+          {% for post in year.items %}
+            {% assign topic = post.categories | first | default: "Other" %}
+            <li data-topic="{{ topic | slugify }}">
+              <a class="entry" href="{{ post.url | relative_url }}">
+                <time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: "%b %-d" }}</time>
+                <span class="entry-title">{{ site.data.home.short_titles[post.slug] | default: post.title | escape }}</span>
+                <span class="subject"><span class="separator" aria-hidden="true">/</span>{{ topic | escape }}</span>
+                <span class="summary">{{ post.summary | default: post.description | default: post.excerpt | strip_html | normalize_whitespace | escape }}</span>
+              </a>
+            </li>
           {% endfor %}
         </ul>
       </section>
     {% endfor %}
   </div>
+  <footer class="follow">
+    <div>
+      <h2>Follow along</h2>
+      <p>Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a> to get new posts in your feed reader.</p>
+    </div>
+    <a class="feed-link" href="#top">Back to top ↑</a>
+  </footer>
 </article>
+<script>
+  (() => {
+    const filters = document.querySelectorAll('.filters a');
+    function filterPosts() {
+      const active = Array.from(filters).find(link => link.hash === location.hash) || filters[0];
+      for (const link of filters) {
+        if (link === active) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+      for (const year of document.querySelectorAll('.year')) {
+        for (const row of year.querySelectorAll('li')) {
+          row.hidden = active.id !== 'all' && row.dataset.topic !== active.id;
+        }
+        year.hidden = !year.querySelector('li:not([hidden])');
+      }
+    }
+    window.addEventListener('hashchange', filterPosts);
+    filterPosts();
+  })();
+</script>
